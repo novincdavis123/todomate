@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:todomate/core/constants/app_colors.dart';
 import 'package:todomate/core/constants/app_icons.dart';
+import 'package:todomate/domain/entities/todo.dart';
 
 class TododetailsScreen extends StatelessWidget {
-  const TododetailsScreen({super.key});
+  final Todo todo;
+
+  const TododetailsScreen({super.key, required this.todo});
 
   @override
   Widget build(BuildContext context) {
@@ -38,22 +41,25 @@ class TododetailsScreen extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+                // Left side: Todo details
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Office project'),
-                    Text('Has to do some optimisation'),
+                    Text(todo.title), // dynamic title
+                    Text(todo.description), // dynamic description
                     Row(
                       children: [
                         Icon(Icons.timer_outlined, color: AppColors.primary),
-                        Text(
-                          ' 10:00 AM',
-                          style: TextStyle(color: AppColors.primary),
-                        ),
+                        // Text(
+                        //   ' ${todo.time ?? 'Not set'}', // dynamic time
+                        //   style: TextStyle(color: AppColors.primary),
+                        // ),
                       ],
                     ),
                   ],
                 ),
+
+                // Right side: Icon & status
                 Column(
                   children: [
                     Container(
@@ -71,10 +77,10 @@ class TododetailsScreen extends StatelessWidget {
                         color: AppColors.lightPurple,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Text(
-                        'Done',
-                        style: TextStyle(color: AppColors.primary),
-                      ),
+                      // child: Text(
+                      //   todo.isDone ? 'Done' : 'Pending', // dynamic status
+                      //   style: TextStyle(color: AppColors.primary),
+                      // ),
                     ),
                   ],
                 ),

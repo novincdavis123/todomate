@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:todomate/core/constants/app_colors.dart';
 import 'package:todomate/core/constants/app_icons.dart';
+import 'package:todomate/presentation/controllers/controller.dart';
 import 'package:todomate/presentation/screens/addtask/addtask_screen.dart';
 import 'package:todomate/presentation/screens/tododetails/tododetails_screen.dart';
 import 'package:todomate/presentation/widgets/todotitle_card.dart';
 
 class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({super.key});
+  DashboardScreen({super.key});
+
+  // Initialize the controller using GetX
+  final TodoController controller = Get.put(TodoController());
 
   @override
   Widget build(BuildContext context) {
@@ -38,59 +43,69 @@ class DashboardScreen extends StatelessWidget {
   }
 
   // body of the screen
-  Column _body() {
-    List icons = [
-      AppIcons.briefcase,
-      AppIcons.userOctagon,
-      AppIcons.book1,
-      AppIcons.book2,
-    ];
-    List items = [
-      'Office Project',
-      'Personal Project',
-      'Daily Study',
-      'Daily Study',
-    ];
-    List colors = [
-      AppColors.lightPink,
-      AppColors.lightPurple,
-      AppColors.lightOrange,
-      AppColors.lightYellow,
-    ];
-    List screens = [
-      TododetailsScreen(),
-      TododetailsScreen(),
-      TododetailsScreen(),
-      TododetailsScreen(),
-    ];
-    return Column(
-      children: [
-        SizedBox(height: 30),
-        Padding(
-          padding: const EdgeInsets.only(left: 15),
-          child: Row(
-            children: [
-              Text('Task  To do   ', style: TextStyle(fontSize: 24)),
-              CircleAvatar(radius: 15, child: Text('4')),
-            ],
+  Widget _body() {
+    return Obx(() {
+      if (controller.isLoading.value) {
+        return Center(child: CircularProgressIndicator());
+      }
+
+      // Prepare lists for icons, colors, and screens
+      List icons = [
+        AppIcons.briefcase,
+        AppIcons.userOctagon,
+        AppIcons.book1,
+        AppIcons.book2,
+      ];
+      List colors = [
+        AppColors.lightPink,
+        AppColors.lightPurple,
+        AppColors.lightOrange,
+        AppColors.lightYellow,
+      ];
+
+      // If no todos, show empty state
+      if (controller.todos.isEmpty) {
+        return Center(child: Text('No tasks yet'));
+      }
+
+      return Column(
+        children: [
+          SizedBox(height: 30),
+          Padding(
+            padding: const EdgeInsets.only(left: 15),
+            child: Row(
+              children: [
+                Text('Task  To do   ', style: TextStyle(fontSize: 24)),
+                CircleAvatar(
+                  radius: 15,
+                  child: Text(controller.todos.length.toString()),
+                ),
+              ],
+            ),
           ),
-        ),
-        ListView.separated(
-          separatorBuilder: (context, index) => SizedBox(height: 20),
-          padding: EdgeInsets.all(20),
-          shrinkWrap: true,
-          itemCount: items.length,
-          itemBuilder: (BuildContext context, int index) {
-            return TodotitleCard(
-              icon: icons[index],
-              text: items[index],
-              color: colors[index],
-              screen: screens[index],
-            );
-          },
-        ),
-      ],
-    );
+          ListView.separated(
+            separatorBuilder: (context, index) => SizedBox(height: 20),
+            padding: EdgeInsets.all(20),
+            shrinkWrap: true,
+            itemCount: controller.todos.length,
+            itemBuilder: (BuildContext context, int index) {
+              final todo = controller.todos[index];
+
+              // Cycle icons and colors if there are more todos than predefined
+              final icon = icons[index % icons.length];
+              final color = colors[index % colors.length];
+
+              return TodotitleCard(
+                icon: icon,
+                text: todo.title,
+                color: color,
+                screen: TododetailsScreen(todo: todo),
+              );
+            },
+          ),
+        ],
+      );
+    });
   }
 
   // floating add button
@@ -101,9 +116,12 @@ class DashboardScreen extends StatelessWidget {
         shape: CircleBorder(),
         backgroundColor: AppColors.primary,
         onPressed: () {
-          Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (context) => AddtaskScreen()));
+          Navigator.of(context)
+              .push(MaterialPageRoute(builder: (context) => AddtaskScreen()))
+              .then((_) {
+                // Refresh todos after returning from AddTask
+                controller.fetchTodos();
+              });
         },
         child: Icon(Icons.add, color: AppColors.secondary),
       ),
