@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:todomate/core/constants/app_colors.dart';
 import 'package:todomate/core/constants/app_icons.dart';
+import 'package:todomate/presentation/screens/addtask/addtask_screen.dart';
+import 'package:todomate/presentation/screens/tododetails/tododetails_screen.dart';
 import 'package:todomate/presentation/widgets/todotitle_card.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -12,7 +14,7 @@ class DashboardScreen extends StatelessWidget {
       backgroundColor: AppColors.secondary,
       appBar: _appBar(),
       body: _body(),
-      floatingActionButton: _floatingButton(),
+      floatingActionButton: _floatingButton(context),
     );
   }
 
@@ -55,6 +57,12 @@ class DashboardScreen extends StatelessWidget {
       AppColors.lightOrange,
       AppColors.lightYellow,
     ];
+    List screens = [
+      TododetailsScreen(),
+      TododetailsScreen(),
+      TododetailsScreen(),
+      TododetailsScreen(),
+    ];
     return Column(
       children: [
         SizedBox(height: 30),
@@ -77,6 +85,7 @@ class DashboardScreen extends StatelessWidget {
               icon: icons[index],
               text: items[index],
               color: colors[index],
+              screen: screens[index],
             );
           },
         ),
@@ -85,13 +94,17 @@ class DashboardScreen extends StatelessWidget {
   }
 
   // floating add button
-  Padding _floatingButton() {
+  Padding _floatingButton(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 20),
       child: FloatingActionButton(
         shape: CircleBorder(),
         backgroundColor: AppColors.primary,
-        onPressed: () {},
+        onPressed: () {
+          Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (context) => AddtaskScreen()));
+        },
         child: Icon(Icons.add, color: AppColors.secondary),
       ),
     );

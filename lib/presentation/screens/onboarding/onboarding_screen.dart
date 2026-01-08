@@ -39,7 +39,7 @@ class OnboardingScreen extends StatelessWidget {
               },
               child: Container(
                 padding: const EdgeInsets.symmetric(
-                  vertical: 10,
+                  vertical: 14,
                   horizontal: 16,
                 ),
                 decoration: BoxDecoration(
