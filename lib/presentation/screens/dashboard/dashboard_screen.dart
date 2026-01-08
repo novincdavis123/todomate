@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:todomate/core/constants/app_colors.dart';
@@ -16,7 +17,6 @@ class DashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.secondary,
       appBar: _appBar(),
       body: _body(),
       floatingActionButton: _floatingButton(context),
@@ -27,12 +27,47 @@ class DashboardScreen extends StatelessWidget {
   AppBar _appBar() {
     return AppBar(
       backgroundColor: AppColors.secondary,
+      surfaceTintColor: AppColors.secondary,
       leadingWidth: 100,
       leading: Padding(
         padding: const EdgeInsets.only(left: 20),
-        child: CircleAvatar(radius: 20, backgroundColor: AppColors.primary),
+        child: Container(
+          width: 40,
+          height: 40,
+          decoration: const BoxDecoration(shape: BoxShape.circle),
+          child: CachedNetworkImage(
+            imageUrl:
+                'https://images.unsplash.com/photo-1602424158241-3f69eec96df2?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+            fit: BoxFit.cover,
+            imageBuilder: (context, imageProvider) => Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+              ),
+            ),
+            placeholder: (context, url) => Container(
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.primary,
+              ),
+              child: const Center(
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            ),
+            errorWidget: (context, url, error) => Container(
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.primary,
+              ),
+              child: const Icon(Icons.person, color: Colors.white, size: 20),
+            ),
+          ),
+        ),
       ),
-      title: Column(children: [Text('Hello'), Text('Name')]),
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [Text('Hello'), Text('Livia Vaccaro')],
+      ),
       actions: [
         Padding(
           padding: const EdgeInsets.only(right: 20),
@@ -83,25 +118,28 @@ class DashboardScreen extends StatelessWidget {
               ],
             ),
           ),
-          ListView.separated(
-            separatorBuilder: (context, index) => SizedBox(height: 20),
-            padding: EdgeInsets.all(20),
-            shrinkWrap: true,
-            itemCount: controller.todos.length,
-            itemBuilder: (BuildContext context, int index) {
-              final todo = controller.todos[index];
+          Expanded(
+            child: ListView.separated(
+              separatorBuilder: (context, index) => SizedBox(height: 20),
+              padding: EdgeInsets.all(20),
+              shrinkWrap: true,
+              itemCount: controller.todos.length,
+              itemBuilder: (BuildContext context, int index) {
+                final todo = controller.todos[index];
 
-              // Cycle icons and colors if there are more todos than predefined
-              final icon = icons[index % icons.length];
-              final color = colors[index % colors.length];
+                // Cycle icons and colors if
+                // there are more todos than predefined
+                final icon = icons[index % icons.length];
+                final color = colors[index % colors.length];
 
-              return TodotitleCard(
-                icon: icon,
-                text: todo.title,
-                color: color,
-                screen: TododetailsScreen(todo: todo),
-              );
-            },
+                return TodotitleCard(
+                  icon: icon,
+                  text: todo.title,
+                  color: color,
+                  screen: TododetailsScreen(todo: todo),
+                );
+              },
+            ),
           ),
         ],
       );

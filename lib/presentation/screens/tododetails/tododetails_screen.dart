@@ -10,11 +10,7 @@ class TododetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.secondary,
-      appBar: _appBar(),
-      body: _body(),
-    );
+    return Scaffold(appBar: _appBar(), body: _body());
   }
 
   // appBar of the screen
@@ -38,6 +34,11 @@ class TododetailsScreen extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 30),
           child: Container(
+            decoration: BoxDecoration(
+              color: AppColors.secondary,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            padding: const EdgeInsets.all(10),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -45,15 +46,20 @@ class TododetailsScreen extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(todo.title), // dynamic title
-                    Text(todo.description), // dynamic description
+                    Text(todo.title, style: TextStyle(fontSize: 14)),
+                    Text(todo.description, style: TextStyle(fontSize: 11)),
+                    SizedBox(height: 15),
                     Row(
                       children: [
                         Icon(Icons.timer_outlined, color: AppColors.primary),
-                        // Text(
-                        //   ' ${todo.time ?? 'Not set'}', // dynamic time
-                        //   style: TextStyle(color: AppColors.primary),
-                        // ),
+                        Text(
+                          todo.endDate != null
+                              ? '${todo.endDate!.day.toString().padLeft(2, '0')}-'
+                                    '${todo.endDate!.month.toString().padLeft(2, '0')}-'
+                                    '${todo.endDate!.year}'
+                              : 'Not set',
+                          style: TextStyle(color: AppColors.primary),
+                        ),
                       ],
                     ),
                   ],
@@ -61,6 +67,7 @@ class TododetailsScreen extends StatelessWidget {
 
                 // Right side: Icon & status
                 Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Container(
                       padding: EdgeInsets.all(4),
@@ -70,17 +77,17 @@ class TododetailsScreen extends StatelessWidget {
                       ),
                       child: Image.asset(AppIcons.briefcase),
                     ),
-                    SizedBox(height: 5),
+                    SizedBox(height: 15),
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: 8),
                       decoration: BoxDecoration(
                         color: AppColors.lightPurple,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      // child: Text(
-                      //   todo.isDone ? 'Done' : 'Pending', // dynamic status
-                      //   style: TextStyle(color: AppColors.primary),
-                      // ),
+                      child: Text(
+                        todo.isCompleted ? 'Done' : 'Pending', // dynamic status
+                        style: TextStyle(color: AppColors.primary),
+                      ),
                     ),
                   ],
                 ),

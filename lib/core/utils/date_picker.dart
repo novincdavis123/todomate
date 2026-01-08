@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 
@@ -11,6 +12,6 @@ Future<void> selectDate(BuildContext context, Rxn<DateTime> targetDate) async {
 
   if (pickedDate != null) {
     targetDate.value = pickedDate; // update the reactive variable
-    print("Selected date: ${targetDate.value}");
+    log("Selected date: ${targetDate.value}");
   }
 }

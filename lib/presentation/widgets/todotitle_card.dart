@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:todomate/core/constants/app_colors.dart';
 
 class TodotitleCard extends StatelessWidget {
   const TodotitleCard({
@@ -14,21 +15,29 @@ class TodotitleCard extends StatelessWidget {
   final Widget screen;
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      leading: Container(
-        padding: EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Image.asset(icon),
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.secondary,
+        borderRadius: BorderRadius.circular(10),
       ),
-      title: Text(text),
-      onTap: () {
-        Navigator.of(
-          context,
-        ).push(MaterialPageRoute(builder: (context) => screen));
-      },
+      padding: const EdgeInsets.all(10),
+      child: ListTile(
+        leading: Container(
+          padding: EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Image.asset(icon),
+        ),
+        title: Text(text),
+        subtitle: SizedBox(), // just for spacing
+        onTap: () {
+          Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (context) => screen));
+        },
+      ),
     );
   }
 }

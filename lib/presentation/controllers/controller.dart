@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:todomate/data/models/todo_model.dart';
@@ -32,7 +33,7 @@ class TodoController extends GetxController {
           .map((e) => TodoModel.fromMap(e as Map<String, dynamic>))
           .toList();
     } catch (e) {
-      print('Error fetching todos: $e');
+      log('Error fetching todos: $e');
     } finally {
       isLoading.value = false;
     }
@@ -64,33 +65,7 @@ class TodoController extends GetxController {
         todos.add(TodoModel.fromMap(responseList.first));
       }
     } catch (e) {
-      print('Error adding todo: $e');
+      log('Error adding todo: $e');
     }
-  }
-
-  /// Update an existing todo
-  Future<void> updateTodo(TodoModel todo) async {
-    try {
-      final responseList = await client
-          .from('todos')
-          .update(todo.toMap())
-          .eq('id', todo.id)
-          .select();
-
-      if (responseList.isNotEmpty) {
-        final index = todos.indexWhere((t) => t.id == todo.id);
-        if (index != -1) {
-          todos[index] = TodoModel.fromMap(responseList.first);
-          todos.refresh();
-        }
-      }
-    } catch (e) {
-      print('Error updating todo: $e');
-    }
-  }
-
-  /// Get a todo by id
-  TodoModel? getTodoById(String id) {
-    return todos.firstWhereOrNull((t) => t.id == id);
   }
 }
