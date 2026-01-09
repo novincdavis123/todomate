@@ -1,26 +1,26 @@
 📋 Todomate – Flutter To-Do Application
 
-A simple and clean To-Do List application built with Flutter, following Clean Architecture, using GetX for state management and Supabase as the backend.
+A simple and clean To-Do List application built with Flutter, following Clean Architecture, now using Bloc/Cubit for state management and Supabase as the backend.
 
-## Features
+Features
 
-1. List all To-Dos
+List all To-Dos
 
-2. Add a new To-Do
+Add a new To-Do
 
-3. View To-Do details
+View To-Do details
 
-4. Real-time UI updates using GetX
+Real-time UI updates using Bloc/Cubit
 
-5. Supabase backend integration
+Supabase backend integration
 
-6. UI replicated from Figma design
+UI replicated from Figma design
 
-7. Tech Stack
+Tech Stack
 
-## Flutter
+Flutter
 
-GetX – State Management & Navigation
+Bloc / Cubit – State management & reactive UI
 
 Supabase – Backend (PostgreSQL)
 
@@ -28,7 +28,7 @@ Cached Network Image – Image caching
 
 Clean Architecture – Scalable project structure
 
-## Project Architecture
+Project Architecture
 
 The project follows Clean Architecture principles:
 
@@ -48,8 +48,13 @@ lib/
 │   ├── entities/
 │   └── usecases/
 │
+├── cubit/               # <-- Bloc/Cubit folder for state management
+│   ├── todo_cubit.dart
+│   ├── todo_state.dart
+│   ├── addtask_cubit.dart
+│   └── addtask_state.dart
+│
 └── presentation/
-    ├── controllers/
     ├── screens/
     │   ├── onboarding/
     │   ├── dashboard/
@@ -57,7 +62,7 @@ lib/
     │   └── tododetails/
     └── widgets/
 
-🗄 Supabase Database Schema
+Supabase Database Schema
 
 Table: todos
 
@@ -69,19 +74,19 @@ iscompleted	boolean	Task status
 startdate	timestamp	Start date
 enddate	timestamp	End date
 
-### Column names are lowercase and mapped correctly in the data model.
+Column names are lowercase and mapped correctly in the data model.
 
-### Supabase Setup
+Supabase Setup
 
-Create a project on Supabase
+Create a project on Supabase.
 
-Create a todos table with the schema above
+Create a todos table with the schema above.
 
-Copy Project URL and Anon Public Key
+Copy your Project URL and Anon Public Key.
 
-Initialize Supabase in main.dart:
+Initialize Supabase in main.dart.
 
-## Getting Started
+Getting Started
 Prerequisites
 
 Flutter SDK
@@ -92,39 +97,43 @@ Run the app
 flutter pub get
 flutter run
 
-## State Management
+State Management
 
-GetX is used for:
+Bloc / Cubit is used for:
 
-Reactive state (RxList, RxBool)
+Reactive state
 
-Controller lifecycle
+Managing async tasks
 
-Navigation
+UI updates for Dashboard and Add Task screens
 
-Example:
+Example Usage
+BlocProvider(
+  create: (context) => TodoCubit(
+    getTodosUseCase: getTodosUseCase,
+    addTodoUseCase: addTodoUseCase,
+  ),
+);
 
-var todos = <TodoModel>[].obs;
-
-🧪 Validation
+Validation
 
 Basic validation is implemented:
 
-Task title required
+Task title is required
 
-Description required
+Description is required
 
 End date cannot be before start date
 
- UI Reference
+UI Reference
 
 UI design replicated from Figma:
 
- Figma Design
+Figma Design
 
-📌 Notes
+Notes
 
-Edit/Delete features were intentionally excluded as they were not required by the task.
+Edit/Delete features were intentionally excluded as they were not required.
 
 Focus was placed on:
 
@@ -132,6 +141,6 @@ Architecture
 
 Backend integration
 
-State management
+State management with Bloc/Cubit
 
 Code readability
